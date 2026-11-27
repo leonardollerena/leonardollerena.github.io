@@ -1,0 +1,10 @@
+const menuToggle=document.getElementById('menuToggle');
+const nav=document.getElementById('mainNav');
+menuToggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));menuToggle.textContent=open?'×':'☰';});
+nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰';}));
+const progress=document.getElementById('progress');
+window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?(window.scrollY/max)*100:0)+'%';},{passive:true});
+document.getElementById('year').textContent=new Date().getFullYear();
+const copyButton=document.getElementById('copyEmail');
+const toast=document.getElementById('toast');
+copyButton.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(copyButton.dataset.email);toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800);}catch(e){window.location.href='mailto:'+copyButton.dataset.email;}});
